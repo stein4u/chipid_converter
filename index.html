@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>64bit Chip ID Parser</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>64bit Chip ID Parser</h1>
+
+    <div class="card">
+      <label for="hexInput" class="label">64비트 헥사 입력 (예: 0x00000EFACB)</label>
+      <input
+        id="hexInput"
+        class="input"
+        type="text"
+        placeholder="0x0000000000000000 ~ 0xFFFFFFFFFFFFFFFF"
+      />
+
+      <div class="buttons">
+        <button id="parseBtn" class="button">변환</button>
+        <button id="clearBtn" class="button secondary">초기화</button>
+      </div>
+
+      <div id="errorBox" class="error" style="display:none;"></div>
+
+      <div class="section">
+        <h2>요약 결과</h2>
+        <div id="summary" class="summary"></div>
+      </div>
+
+      <div class="section">
+        <h2>비트 정보</h2>
+        <div class="bits-block">
+          <div class="bits-label">원본 64비트</div>
+          <pre id="originalBits" class="bits"></pre>
+        </div>
+        <div class="bits-block">
+          <div class="bits-label">역순 64비트</div>
+          <pre id="reversedBits" class="bits"></pre>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>필드 상세</h2>
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>필드</th>
+              <th>비트 범위 (역순 기준)</th>
+              <th>Bit 값</th>
+              <th>10진</th>
+              <th>표기 문자열</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
